@@ -107,6 +107,9 @@ nav{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px soli
 .card h3{margin:0 0 8px;font-size:20px;line-height:1.4;letter-spacing:-.02em}
 .card p{color:var(--mut);margin:0;font-size:15px}
 .card .meta{margin-top:14px;font-size:13.5px;color:var(--mut);font-weight:700}
+.card.verified{border-color:var(--ink)}
+.card.verified .tag{background:var(--ink);color:#fff}
+.card .meta a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .notice{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 26px;margin:20px 0}
 .notice b{font-size:17px}.notice p{color:var(--mut);margin:6px 0 0}
 .cross{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
@@ -322,8 +325,17 @@ function crossHTML(menuId,pageIdx){
 function noticeHTML(title,body){
   return '<div class="notice"><b>'+title+'</b><p>'+body+'</p></div>';
 }
-function exampleCards(topics){
-  return '<div class="cards">'+topics.map(function(t){
+var NEWS_VERIFIED=[
+ {tag:"부산시 · 확인된 소식",title:"부산시, 2026년 지자체 합동평가 전국 종합 1위",body:"행정안전부와 관계 중앙행정기관이 전국 17개 시·도를 함께 평가한 결과입니다. 정량지표 목표 달성률은 91.2%로 부산시 역대 최고였고, 정성지표 우수사례는 시 부문에서 가장 많은 10건이 뽑혔습니다. 이번 결과로 행정안전부 특별교부세 9억 5,900만 원을 확보했고, 대통령 표창도 받을 예정입니다.",src:"서울경제 2026-12-30 보도(부산시 발표)",href:"https://m.sedaily.com/article/20132398"}
+];
+function verifiedCardsHTML(list){
+  return (list||[]).map(function(k){
+    return '<article class="card verified"><span class="tag">'+esc(k.tag)+'</span><h3>'+esc(k.title)+'</h3><p>'+esc(k.body)+'</p>'
+    +'<p class="meta">출처: <a href="'+k.href+'" target="_blank" rel="noopener noreferrer">'+esc(k.src)+'</a> · 확인 2026-12-30</p></article>';
+  }).join("");
+}
+function exampleCards(topics,lead){
+  return '<div class="cards">'+(lead||"")+topics.map(function(t){
     return '<article class="card"><span class="tag">예시 · 준비중</span><h3>[예시] '+esc(t)+'</h3><p>실제 소식이 확인되면 이 자리에 제목과 내용이 들어갑니다. 확인 안 된 내용은 사실처럼 싣지 않습니다.</p></article>';
   }).join("")+'</div>';
 }
@@ -412,8 +424,8 @@ function menuHTML(m){
     +noticeHTML(d.name+" 소식 — 준비중",d.name+"의 대표 장소는 "+d.spot+"입니다. "+d.name+" 동네 소식·행사·행정 안내를 모으는 중이며, 아래 카드는 화면 예시입니다.")
     +exampleCards([d.name+" 동네 소식 제목 자리",d.name+" 행사·공사·행정 안내 자리",d.name+" 주민 생활 안내 자리"]);
   }else if(m.id==="news"){
-    h+=noticeHTML("지역 뉴스룸 — 준비 중","없는 뉴스를 있는 척하지 않습니다. 구·군 소식과 생활 공고를 확인된 사실만으로 전하는 뉴스 코너를 준비하고 있으며, 첫 소식이 준비되는 대로 이 자리가 채워집니다.")
-    +exampleCards(["구·군별 동네 소식 자리","일자리·복지 공고 원문 확인 자리","날씨·바다·교통 생활 정보 자리"]);
+    h+=noticeHTML("지역 뉴스룸 — 확인된 소식부터","없는 뉴스를 있는 척하지 않습니다. 맨 앞 카드는 출처를 확인한 실제 소식입니다. 「예시 · 준비중」 표시가 붙은 카드는 화면 예시이며, 소식이 확인되는 대로 채워집니다.")
+    +exampleCards(["구·군별 동네 소식 자리","일자리·복지 공고 원문 확인 자리","날씨·바다·교통 생활 정보 자리"],verifiedCardsHTML(NEWS_VERIFIED));
   }else if(m.id==="tour"){
     h+=noticeHTML("관광·쇼츠 — 부산의 얼굴","바다와 시장, 골목과 영화의 도시. 쟈이언부싼이 카메라를 들고 찾아갈 부산의 대표 장면들입니다. 장면을 누르면 실시간 화면에서 음성과 함께 봅니다. 세로 쇼츠 영상은 준비중입니다.")
     +facesHTML()
