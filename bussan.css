@@ -3,6 +3,7 @@
 .p1 .lead+p{margin-top:12px;text-wrap:balance}
 .by{display:block;margin-bottom:6px;font-weight:800;letter-spacing:.02em;color:var(--ink)}
 .logo{white-space:nowrap}
+.cp[hidden]{display:none}
 @media(max-width:1000px){.p1 .bg{height:calc(100svh - 485px)}}
 @media(min-width:641px) and (max-width:1000px){.p1 .bg{height:calc(100svh - 520px)}}
 @media(max-width:640px){.logo{font-size:17px}}
