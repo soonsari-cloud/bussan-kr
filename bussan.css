@@ -22,3 +22,6 @@
 .doc h2{margin:34px 0 8px;font-size:19px;line-height:1.5;letter-spacing:0;color:var(--ink)}
 .doc p{margin:0 0 8px}.doc ul{margin:0;padding-left:20px;list-style:disc}.doc li{margin:4px 0}.doc a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}.doc .dt{margin-top:36px;font-size:14px}
 @media(max-width:1000px){.doc{padding-top:104px}}
+/* 사업 분야 */
+.col h3{font-size:clamp(24px,2.1vw,38px)}
+@media(min-width:1001px) and (max-width:1250px){.col .btn{white-space:nowrap;padding-left:13px;padding-right:13px;font-size:13px}}
