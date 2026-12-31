@@ -8,10 +8,7 @@
 @media(min-width:641px) and (max-width:1000px){.p1 .bg{height:calc(100svh - 520px)}}
 @media(max-width:640px){.logo{font-size:17px}}
 @media(max-width:385px){.p1 .lead{margin-top:14px}.p1 .lead+p{margin-top:8px;font-size:16px}.p1 .acts{flex-wrap:nowrap;gap:8px}.p1 .acts .btn{padding-inline:15px;font-size:15px;white-space:nowrap}}
-/* 회사소개 · AI 이미지 표시 */
+/* 회사소개 */
 .p2-box>p{margin:22px 0 0}.p2-box>p+p{margin-top:12px}.p2-box dl{margin-top:30px}
 .p2 dt{white-space:nowrap}.p2 dl div{grid-template-columns:112px 1fr}
-.aib{position:absolute;z-index:3;right:16px;bottom:16px;padding:5px 11px;border-radius:99px;background:rgba(9,10,12,.72);color:#fff;font-size:12px;font-weight:600;line-height:1.4}
-@media(min-width:1001px){.p2 .aib{right:auto;left:16px}}
-@media(max-width:1000px){.p2 .bg{top:66px;height:calc(40svh - 66px)}.aib{bottom:auto;top:calc(100svh - 459px)}.p2 .aib{top:calc(40svh - 40px)}}
-@media(min-width:641px) and (max-width:1000px){.p1 .aib{top:calc(100svh - 494px)}}
+@media(max-width:1000px){.p2 .bg{top:66px;height:calc(40svh - 66px)}}
