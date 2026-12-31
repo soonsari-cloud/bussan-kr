@@ -1,0 +1,9 @@
+/* BUSSAN AI STUDIO (1-1 대표님 문구) */
+.p1 .lead{margin-top:22px;font-size:clamp(20px,1.75vw,28px);font-weight:700;color:var(--red)}
+.p1 .lead+p{margin-top:12px;text-wrap:balance}
+.by{display:block;margin-bottom:6px;font-weight:800;letter-spacing:.02em;color:var(--ink)}
+.logo{white-space:nowrap}
+@media(max-width:1000px){.p1 .bg{height:calc(100svh - 485px)}}
+@media(min-width:641px) and (max-width:1000px){.p1 .bg{height:calc(100svh - 520px)}}
+@media(max-width:640px){.logo{font-size:17px}}
+@media(max-width:385px){.p1 .lead{margin-top:14px}.p1 .lead+p{margin-top:8px;font-size:16px}.p1 .acts{flex-wrap:nowrap;gap:8px}.p1 .acts .btn{padding-inline:15px;font-size:15px;white-space:nowrap}}
