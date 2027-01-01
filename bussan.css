@@ -38,3 +38,6 @@
 .p6 .terms{margin:6px 0 22px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:6px 22px;font-size:15px;font-weight:600}
 .p6 .terms li{display:block;counter-increment:none}.p6 .terms li::before{content:"✓ ";display:inline;width:auto;height:auto;border-radius:0;background:none;color:#fff;grid-row:auto;font-weight:800}.p6 .terms .vat{color:#fff;opacity:.8;text-decoration:underline dotted}
 @media(max-width:700px){.p6 .terms{grid-template-columns:1fr}}
+/* 머리글 「by SUBAKS AI」 → 본사 subaks.kr */
+.logo .up{display:inline-block;padding:9px 0;margin:-9px 0}.logo .up:hover span,.logo .up:focus-visible span{color:var(--red)}
+@media(max-width:1200px){.hd .logo .up{display:block;width:fit-content;padding:0 14px 11px 0;margin:0 -14px -11px 0}}
