@@ -45,7 +45,7 @@
       var vd = b.getAttribute('data-vid'), x = d.createElement(vd ? 'video' : 'img');
       if (vd) { x.controls = true; x.loop = true; x.muted = true; x.playsInline = true; x.poster = b.getAttribute('data-img'); }
       x.src = vd || b.getAttribute('data-img'); if (!vd) x.alt = b.getAttribute('data-t');
-      box.replaceChildren(x); lb.querySelector('p').textContent = b.getAttribute('data-t'); lb.showModal(); if (vd) go(x);
+      box.replaceChildren(x); lb.querySelector('p').textContent = b.getAttribute('data-t'); var gl = lb.querySelector('.lb-go'); if (gl) gl.href = '/contact.html?svc=' + ({ v: 1, w: 2, p: 3 }[b.getAttribute('data-c')] || 0); var gl = lb.querySelector('.lb-go'); if (gl) gl.href = '/contact.html?svc=' + ({ v: 1, w: 2, p: 3 }[b.getAttribute('data-c')] || 0); var gl = lb.querySelector('.lb-go'); if (gl) gl.href = '/contact.html?svc=' + ({ v: 1, w: 2, p: 3 }[b.getAttribute('data-c')] || 0); lb.showModal(); if (vd) go(x);
     });
   });
   lb.addEventListener('click', function (e) { if (e.target === lb || e.target.closest('.lb-x')) lb.close(); });
@@ -78,6 +78,9 @@
   /* 문의: 누른 상품을 골라 둔다. */
   var f = $('form'); if (!f) return;
   var n = +(new URLSearchParams(location.search).get('svc') || 0); if (n > 0 && n < f.elements.svc.options.length) f.elements.svc.selectedIndex = n;
+  var bz = new URLSearchParams(location.search).get('biz'); if (bz && !f.elements.msg.value) f.elements.msg.value = '업종: ' + bz.slice(0, 20) + '\n';   /* 01-01 업종별 서비스에서 온 문의 */
+  var bz = new URLSearchParams(location.search).get('biz'); if (bz && !f.elements.msg.value) f.elements.msg.value = '업종: ' + bz.slice(0, 20) + '\n';   /* 01-01 업종별 서비스에서 온 문의 */
+  var bz = new URLSearchParams(location.search).get('biz'); if (bz && !f.elements.msg.value) f.elements.msg.value = '업종: ' + bz.slice(0, 20) + '\n';   /* 01-01 업종별 서비스에서 온 문의 */
   all('[data-svc]').forEach(function (a) { a.addEventListener('click', function () { f.elements.svc.selectedIndex = +a.getAttribute('data-svc'); }); });
   /* 문의: 적은 내용을 채운 메일 쓰기 창을 연다. 홈페이지에는 저장하지 않는다 */
   var TO = 'info@subaks.kr', say = $('.msg'), cp = $('.cp');
